@@ -1,0 +1,29 @@
+server:
+  host: 0.0.0.0
+  port: 7948
+
+strategy: weighted_round_robin
+max_queue_size: 1000
+request_timeout: 30
+max_connections: 100
+max_connections_per_host: 30
+
+health_check:
+  interval: 10
+  timeout: 5
+  healthy_threshold: 2
+  unhealthy_threshold: 3
+
+backends:
+  - host: 127.0.0.1
+    port: 9001
+    weight: 5
+    name: backend-1
+  - host: 127.0.0.1
+    port: 9002
+    weight: 3
+    name: backend-2
+  - host: 127.0.0.1
+    port: 9003
+    weight: 2
+    name: backend-3
